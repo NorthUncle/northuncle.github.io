@@ -1,2 +1,932 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NorthUncle — Мир Слов</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101827;color:#f5f7ff;font:17px/1.65 system-ui,sans-serif}main,nav,footer{max-width:1080px;margin:auto;padding:28px}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}a{color:#9edfd1}header{padding:70px 0 45px}h1{font-size:clamp(42px,8vw,82px);line-height:1.05;margin:15px 0}h2{font-size:30px}small,.muted{color:#b5c3d5}.card{background:#1b293d;border:1px solid #35475e;border-radius:24px;padding:32px;margin:20px 0}.tiles{display:flex;gap:8px;flex-wrap:wrap}.tiles span{background:#a4e5d5;color:#142638;border-radius:12px;padding:12px 18px;font-size:30px;font-weight:800}.price{font-size:36px;font-weight:700}footer{border-top:1px solid #35475e}</style></head><body><nav><strong> NORTHUNCLE / GAMES</strong><a href="#contacts">Контакты</a></nav><main><header><small>НЕЗАВИСИМАЯ РАЗРАБОТКА ИГР</small><h1>Мир Слов</h1><p>Мобильная игра для любителей словесных головоломок.</p><div class="tiles" aria-hidden="true"><span>С</span><span>Л</span><span>О</span><span>В</span><span>О</span></div></header><section class="card"><small>ANDROID · WORLDJOURNEY</small><h2>Играйте со словами</h2><p>Разгадывайте слова и проходите уровни в удобном темпе.</p></section><section class="card"><h2>Отключение рекламы</h2><div class="price">500 ₽</div><p>Планируемая разовая покупка без подписки: бессрочное отключение рекламы в игре. Оплата через Робокассу после запуска платёжной системы.</p><p class="muted">Покупки пока недоступны. Условия активации и восстановления будут опубликованы перед запуском.</p></section><section class="card" id="contacts"><h2>Контакты</h2><p>Разработчик: Сергеев Дмитрий Вадимович, плательщик НПД.</p><p>Поддержка: <a href="mailto:bezumieao@gmail.com">bezumieao@gmail.com</a></p><p>По вопросам покупок и возврата обращайтесь в поддержку. Публичная оферта и политика конфиденциальности готовятся к публикации.</p></section></main><footer>© NorthUncle · Мир Слов</footer></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="NorthUncle — независимый разработчик мобильных игр. Мир Слов — увлекательная словесная головоломка для Android.">
+
+    <meta name="theme-color" content="#101827">
+
+    <title>NorthUncle Games — Мир Слов</title>
+
+    <style>
+        :root {
+            --background: #101827;
+            --surface: #1b293d;
+            --accent: #a4e5d5;
+            --text: #f5f7ff;
+            --muted: #b5c3d5;
+            --border: #35475e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: min(1200px, 100%);
+            margin: auto;
+            padding: 0 24px;
+        }
+
+        /* Навигация */
+
+        .navbar {
+            background: rgba(16, 24, 39, 0.96);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--accent);
+        }
+
+        .logo span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 7px;
+            color: var(--muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Главный экран */
+
+        .hero {
+            padding: 100px 0;
+            background:
+                radial-gradient(
+                    ellipse at 85% 30%,
+                    rgba(76, 158, 143, 0.16),
+                    transparent 50%
+                );
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(52px, 8vw, 100px);
+            line-height: 1.05;
+            margin: 24px 0;
+            letter-spacing: -3px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 5vw, 42px);
+            line-height: 1.2;
+            margin: 15px 0 25px;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 20px;
+            max-width: 600px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--background);
+            padding: 15px 28px;
+            border-radius: 12px;
+            font-weight: 800;
+            margin: 10px 10px 10px 0;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #d0f7ed;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .button-outline:hover {
+            background: rgba(164, 229, 213, 0.08);
+        }
+
+        /* Декоративная композиция */
+
+        .game-art {
+            min-height: 340px;
+            border: 1px solid var(--border);
+            border-radius: 35px;
+            background: linear-gradient(
+                145deg,
+                #263b50,
+                #152235
+            );
+            padding: 35px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+        }
+
+        .letter-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 5px 0;
+        }
+
+        .letter {
+            width: clamp(40px, 7vw, 65px);
+            height: clamp(40px, 7vw, 65px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #142638;
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 900;
+            box-shadow: 0 5px 0 #5caa9a;
+        }
+
+        .letter-dark {
+            background: #35475e;
+            color: var(--text);
+            box-shadow: 0 5px 0 #101827;
+        }
+
+        .art-caption {
+            margin-top: 35px;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--muted);
+        }
+
+        /* Основные разделы */
+
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-alt {
+            background: #131e2f;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 750px;
+            margin-bottom: 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .icon {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(164,229,213,0.1);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Покупка */
+
+        .purchase-card {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 35px;
+            align-items: center;
+            background: linear-gradient(
+                135deg,
+                #20384a,
+                #1b293d
+            );
+            border: 1px solid #56877f;
+            border-radius: 28px;
+            padding: clamp(25px, 5vw, 50px);
+        }
+
+        .purchase-card ul {
+            padding-left: 22px;
+        }
+
+        .purchase-card li {
+            margin-bottom: 10px;
+        }
+
+        .price-panel {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 60px;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #29394c;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* Документы */
+
+        .documents {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .document-link {
+            display: block;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: 0.2s;
+        }
+
+        .document-link:hover {
+            border-color: var(--accent);
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .document-link strong {
+            display: block;
+            font-size: 18px;
+        }
+
+        .document-link span {
+            display: block;
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Подвал */
+
+        footer {
+            background: #0c1320;
+            border-top: 1px solid var(--border);
+            padding: 45px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-links a {
+            display: block;
+            margin: 8px 0;
+        }
+
+        .copyright {
+            border-top: 1px solid var(--border);
+            padding-top: 25px;
+            margin-top: 35px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* Мобильная версия */
+
+        @media (max-width: 800px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero-grid,
+            .purchase-card,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .documents {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .hero-grid {
+                gap: 35px;
+            }
+
+            .section {
+                padding: 45px 0;
+            }
+
+            .game-art {
+                min-height: 280px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- НАВИГАЦИЯ -->
+
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="index.html" class="logo">
+            NORTHUNCLE
+            <span>GAMES</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#about">О студии</a>
+            <a href="#games">Наши игры</a>
+            <a href="#purchase">Покупки</a>
+            <a href="#documents">Документы</a>
+            <a href="contacts.html">Контакты</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<header class="hero">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="eyebrow">
+                NorthUncle Games
+            </div>
+
+            <h1>Мир Слов</h1>
+
+            <p>
+                Откройте увлекательный мир слов,
+                головоломок и новых открытий.
+                Тренируйте внимание, развивайте
+                словарный запас и наслаждайтесь игрой
+                в собственном темпе.
+            </p>
+
+            <a class="button" href="#games">
+                Подробнее об игре
+            </a>
+
+            <a class="button button-outline"
+               href="#purchase">
+                Отключение рекламы
+            </a>
+
+        </div>
+
+        <div class="game-art" aria-hidden="true">
+
+            <div class="letter-row">
+                <div class="letter letter-dark">М</div>
+                <div class="letter letter-dark">И</div>
+                <div class="letter letter-dark">Р</div>
+            </div>
+
+            <div class="letter-row">
+                <div class="letter">С</div>
+                <div class="letter">Л</div>
+                <div class="letter">О</div>
+                <div class="letter">В</div>
+            </div>
+
+            <div class="art-caption">
+                WORLD JOURNEY
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main>
+
+<!-- О СТУДИИ -->
+
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="eyebrow">О разработчике</div>
+
+        <h2>Мы — NorthUncle</h2>
+
+        <p class="section-description">
+            NorthUncle — независимый разработчик
+            мобильных игр. Мы создаём доступные
+            и увлекательные игровые проекты,
+            в которых главное — удовольствие
+            от игрового процесса.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="icon">01</div>
+                <h3>Увлекательные игры</h3>
+                <p>
+                    Создаём игровые проекты
+                    для приятного отдыха
+                    и интересного досуга.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="icon">02</div>
+                <h3>Удобство</h3>
+                <p>
+                    Уделяем внимание простому
+                    управлению и понятному
+                    пользовательскому интерфейсу.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="icon">03</div>
+                <h3>Развитие</h3>
+                <p>
+                    Работаем над улучшением
+                    наших проектов и созданием
+                    новых игр.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- НАШИ ИГРЫ -->
+
+<section class="section section-alt" id="games">
+
+    <div class="container">
+
+        <div class="eyebrow">Наши проекты</div>
+
+        <h2>Мир Слов</h2>
+
+        <p class="section-description">
+            Мобильная словесная головоломка,
+            в которой игроку предстоит разгадывать
+            слова и проходить уровни.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <span class="badge">ANDROID</span>
+                <h3>Словесные головоломки</h3>
+                <p>
+                    Находите слова, развивайте
+                    внимание и логическое мышление.
+                </p>
+            </article>
+
+            <article class="card">
+                <span class="badge">OFFLINE</span>
+                <h3>Игра без интернета</h3>
+                <p>
+                    Основной игровой процесс
+                    доступен без постоянного
+                    подключения к интернету.
+                </p>
+            </article>
+
+            <article class="card">
+                <span class="badge">FREE TO PLAY</span>
+                <h3>Бесплатная игра</h3>
+                <p>
+                    Основной игровой процесс
+                    не требует обязательных покупок.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ОТКЛЮЧЕНИЕ РЕКЛАМЫ -->
+
+<section class="section" id="purchase">
+
+    <div class="container">
+
+        <div class="eyebrow">Дополнительные возможности</div>
+
+        <h2>Играйте без рекламы</h2>
+
+        <div class="purchase-card">
+
+            <div>
+
+                <span class="badge">
+                    МИР СЛОВ
+                </span>
+
+                <h2>Отключение рекламы</h2>
+
+                <p class="muted">
+                    Дополнительная функциональность
+                    приложения «Мир Слов».
+                </p>
+
+                <ul>
+                    <li>Бессрочное отключение рекламы.</li>
+                    <li>Единовременная оплата.</li>
+                    <li>Без ежемесячной подписки.</li>
+                    <li>Без автоматических списаний.</li>
+                    <li>Активация после подтверждения оплаты.</li>
+                </ul>
+
+                <p class="muted">
+                    Покупка является добровольной
+                    и не требуется для использования
+                    бесплатной версии игры.
+                </p>
+
+            </div>
+
+            <div class="price-panel">
+
+                <div class="muted">
+                    Стоимость
+                </div>
+
+                <div class="price">500 ₽</div>
+
+                <p>Один платёж. Без подписки.</p>
+
+                <p class="muted">
+                    Планируемый платёжный сервис —
+                    Робокасса.
+                </p>
+
+                <div class="status">
+                    Приём платежей пока недоступен
+                </div>
+
+                <p>
+                    <a href="refund.html">
+                        Условия оплаты и возврата
+                    </a>
+                </p>
+
+                <p>
+                    <a href="offer.html">
+                        Публичная оферта
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ -->
+
+<section class="section section-alt" id="documents">
+
+    <div class="container">
+
+        <div class="eyebrow">
+            Правовая информация
+        </div>
+
+        <h2>Документы</h2>
+
+        <p class="section-description">
+            Информация об условиях использования
+            приложения, оплате, возврате денежных
+            средств и обработке персональных данных.
+        </p>
+
+        <div class="documents">
+
+            <a class="document-link" href="offer.html">
+
+                <strong>
+                    Публичная оферта →
+                </strong>
+
+                <span>
+                    Условия приобретения дополнительной
+                    функциональности приложения.
+                </span>
+
+            </a>
+
+            <a class="document-link" href="privacy.html">
+
+                <strong>
+                    Политика конфиденциальности →
+                </strong>
+
+                <span>
+                    Обработка и защита персональных данных.
+                </span>
+
+            </a>
+
+            <a class="document-link" href="refund.html">
+
+                <strong>
+                    Оплата и возврат →
+                </strong>
+
+                <span>
+                    Порядок оплаты, предоставления покупки
+                    и возврата денежных средств.
+                </span>
+
+            </a>
+
+            <a class="document-link" href="contacts.html">
+
+                <strong>
+                    Контакты и реквизиты →
+                </strong>
+
+                <span>
+                    Информация о разработчике
+                    и технической поддержке.
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ПОДДЕРЖКА -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="eyebrow">
+            Обратная связь
+        </div>
+
+        <h2>Нужна помощь?</h2>
+
+        <p class="section-description">
+            Если у вас возникли вопросы по игре,
+            предложения, технические проблемы
+            или вопросы, связанные с покупками,
+            свяжитесь с разработчиком.
+        </p>
+
+        <a class="button"
+           href="mailto:bezumieao@gmail.com">
+            Написать в поддержку
+        </a>
+
+        <a class="button button-outline"
+           href="contacts.html">
+            Все контакты
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ПОДВАЛ САЙТА -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <div class="logo">
+                    NORTHUNCLE
+                    <span>GAMES</span>
+                </div>
+
+                <p class="muted">
+                    Независимый разработчик мобильных игр.
+                </p>
+
+                <p>
+                    Сергеев Дмитрий Вадимович
+                </p>
+
+                <p class="muted">
+                    Самозанятый (НПД)
+                    <br>
+                    ИНН: 510304127672
+                </p>
+
+                <p>
+                    <a href="mailto:bezumieao@gmail.com">
+                        bezumieao@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    <a href="tel:+79588574276">
+                        +7 (958) 857-42-76
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Информация</h3>
+
+                <a href="#about">
+                    О студии
+                </a>
+
+                <a href="#games">
+                    Мир Слов
+                </a>
+
+                <a href="#purchase">
+                    Отключение рекламы
+                </a>
+
+                <a href="offer.html">
+                    Публичная оферта
+                </a>
+
+                <a href="privacy.html">
+                    Политика конфиденциальности
+                </a>
+
+                <a href="refund.html">
+                    Условия оплаты и возврата
+                </a>
+
+                <a href="contacts.html">
+                    Контакты и реквизиты
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 NorthUncle Games.
+            Все права защищены.
+
+            <br>
+
+            Мир Слов — WorldJourney
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
